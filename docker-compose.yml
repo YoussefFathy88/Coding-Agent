@@ -1,0 +1,11 @@
+services:
+  code-agent:
+    build: .
+    env_file:
+      - .env
+    environment:
+      AGENT_WORKING_DIR: /workspace
+    volumes:
+      - ${WORKSPACE_DIR:-./example_app}:/workspace
+    stdin_open: true
+    tty: true
